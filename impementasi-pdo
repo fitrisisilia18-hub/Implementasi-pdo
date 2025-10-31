@@ -1,0 +1,15 @@
+<?php
+$host = 'localhost';
+$dbname = 'komisi_pdo';
+$username = 'root'; // ubah jika bukan root
+$password = '';     // isi sesuai password MySQL kamu
+
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
+    // set error mode
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    echo "Koneksi ke database berhasil!";
+} catch (PDOException $e) {
+    echo "Koneksi gagal: " . $e->getMessage();
+}
+?>
